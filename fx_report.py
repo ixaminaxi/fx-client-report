@@ -1,8 +1,11 @@
+from datetime import date, timedelta
 import requests
 import pandas as pd
 
 # Fetch the last month of GBP rates from the Frankfurter API
-url = "https://api.frankfurter.dev/v1/2026-11-18..2026-12-18"
+end = date.today()
+start = end - timedelta(days=30)
+url = f"https://api.frankfurter.dev/v1/{start}..{end}"
 params = {"base": "GBP", "symbols": "USD,EUR,JPY,CHF,AUD"}
 
 response = requests.get(url, params=params, timeout=30)
